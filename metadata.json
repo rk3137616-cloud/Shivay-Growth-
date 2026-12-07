@@ -1,0 +1,6 @@
+{
+  "name": "Shivay Growth Studio",
+  "description": "Performance-first digital marketing agency offering Meta & Google Ads, SEO, social media growth, web design, growth audits, and a real-time voice strategy advisor.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

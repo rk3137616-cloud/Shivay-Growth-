@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shivay Growth Studio | Full-Service Digital Marketing Agency</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth Page Fade Animation */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4f46e5; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white flex flex-col min-h-screen">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="fixed w-full top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Brand Logo -->
+                <button onclick="navigateTo('home')" class="flex items-center space-x-2.5 text-left focus:outline-none">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-amber-500 flex items-center justify-center text-white font-heading font-extrabold text-lg shadow-lg shadow-indigo-500/20">
+                        S
+                    </div>
+                    <div>
+                        <span class="font-heading font-bold text-lg tracking-tight text-white block leading-none">
+                            Shivay <span class="text-indigo-400">Growth</span>
+                        </span>
+                        <span class="text-[10px] uppercase tracking-widest text-amber-400 font-semibold">Studio</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium text-slate-300">
+                    <button onclick="navigateTo('home')" class="nav-link hover:text-indigo-400 transition py-1" data-page="home">Home</button>
+                    <button onclick="navigateTo('services')" class="nav-link hover:text-indigo-400 transition py-1" data-page="services">Services</button>
+                    <button onclick="navigateTo('portfolio')" class="nav-link hover:text-indigo-400 transition py-1" data-page="portfolio">Portfolio</button>
+                    <button onclick="navigateTo('gallery')" class="nav-link hover:text-indigo-400 transition py-1" data-page="gallery">Gallery</button>
+                    <button onclick="navigateTo('contact')" class="nav-link hover:text-indigo-400 transition py-1" data-page="contact">Contact Us</button>
+                    <button onclick="navigateTo('terms')" class="nav-link hover:text-indigo-400 transition py-1" data-page="terms">Terms</button>
+                    <button onclick="navigateTo('legal')" class="nav-link hover:text-indigo-400 transition py-1" data-page="legal">Legal</button>
+                </nav>
+
+                <!-- Header CTA Button -->
+                <div class="hidden sm:flex items-center space-x-3">
+                    <button onclick="openAuditModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-xs sm:text-sm font-bold transition shadow-lg shadow-amber-500/20 flex items-center gap-1.5">
+                        <i class="fas fa-bolt"></i> Free Audit
+                    </button>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-down Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-5 space-y-1.5 shadow-2xl">
+            <button onclick="navigateTo('home')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800" data-page="home">Home</button>
+            <button onclick="navigateTo('services')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800" data-page="services">Services & Pricing</button>
+            <button onclick="navigateTo('portfolio')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800" data-page="portfolio">Portfolio & Case Studies</button>
+            <button onclick="navigateTo('gallery')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800" data-page="gallery">Creative Gallery</button>
+            <button onclick="navigateTo('contact')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800" data-page="contact">Contact Us</button>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="navigateTo('terms')" class="mobile-nav-link px-3 py-2 rounded-lg text-xs font-medium text-slate-400 bg-slate-950/60 hover:bg-slate-800 text-center" data-page="terms">Terms & Conditions</button>
+                <button onclick="navigateTo('legal')" class="mobile-nav-link px-3 py-2 rounded-lg text-xs font-medium text-slate-400 bg-slate-950/60 hover:bg-slate-800 text-center" data-page="legal">Legal & Privacy</button>
+            </div>
+            <button onclick="openAuditModal(); toggleMobileMenu();" class="w-full mt-3 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold text-sm text-center shadow-lg">
+                <i class="fas fa-bolt mr-1"></i> Get Free Knowledge-Based Audit
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="flex-grow pt-16">
+
+        <!-- ==============================================================
+             PAGE 1: HOME PAGE
+        ============================================================== -->
+        <section id="page-home" class="page-section active">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+                <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[320px] sm:w-[680px] h-[320px] bg-indigo-600/20 rounded-full blur-3xl -z-10"></div>
+                <div class="max-w-7xl mx-auto text-center">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-amber-400 text-xs sm:text-sm font-medium mb-6">
+                        <span>🔥</span>
+                        <span>India's Performance-First Digital Marketing Agency</span>
+                    </div>
+
+                    <h1 class="font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
+                        Turn Clicks Into Customers with <br class="hidden sm:block">
+                        <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-amber-400 bg-clip-text text-transparent">
+                            Shivay Growth Studio
+                        </span>
+                    </h1>
+
+                    <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-400 mb-9 leading-relaxed">
+                        हम सिर्फ लाइक्स और व्यूज नहीं बढ़ाते—हम डेटा-आधारित एडवरटाइजिंग, SEO और हाई-कन्वर्टिंग फनल्स के ज़रिए आपके बिज़नेस की असली सेल्स और रेवेन्यू बढ़ाते हैं।
+                    </p>
+
+                    <!-- Primary Hero Buttons including Free Knowledge-Based Audit -->
+                    <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                        <button onclick="openAuditModal()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 hover:brightness-110 text-slate-950 font-extrabold text-sm sm:text-base transition shadow-xl shadow-amber-500/25 flex items-center justify-center gap-2.5 animate-pulse hover:animate-none">
+                            <i class="fas fa-brain text-lg"></i>
+                            <span>Get Free Knowledge-Based Audit</span>
+                        </button>
+                        <button onclick="navigateTo('services')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2">
+                            <span>Explore Services</span>
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Agency Stats -->
+                    <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-4xl mx-auto">
+                        <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
+                            <div class="font-heading text-2xl sm:text-3xl font-extrabold text-white">180+</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-1">Brands Scaled</div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
+                            <div class="font-heading text-2xl sm:text-3xl font-extrabold text-indigo-400">4.2x</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-1">Average Ad ROAS</div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
+                            <div class="font-heading text-2xl sm:text-3xl font-extrabold text-amber-400">₹12Cr+</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-1">Client Revenue Generated</div>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
+                            <div class="font-heading text-2xl sm:text-3xl font-extrabold text-emerald-400">97%</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-1">Client Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why Choose Us Section -->
+            <div class="py-16 px-4 sm:px-6 lg:px-8 bg-slate-900/40 border-y border-slate-800/60">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-indigo-400 font-semibold text-xs uppercase tracking-widest">Why Partner With Us</span>
+                        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mt-2">Built for Measurable Business Growth</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <h3 class="font-heading text-lg font-bold text-white mb-2">100% Data & ROI Focused</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">हर रुपये का पूरा हिसाब। हम लाइव डैशबोर्ड और साप्ताहिक रिपोर्ट्स के ज़रिए साफ़ दिखाते हैं कि कितनी लीड्स और सेल्स आईं।</p>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h3 class="font-heading text-lg font-bold text-white mb-2">Custom Growth Blueprint</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">कोई कॉपी-पेस्ट प्लान नहीं। हम पहले आपके बिज़नेस और कॉम्पिटिटर्स का गहरा ऑडिट करते हैं, फिर आपके लिए खास स्ट्रैटेजी बनाते हैं।</p>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl mb-4">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <h3 class="font-heading text-lg font-bold text-white mb-2">Dedicated Growth Manager</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">आपको एक पर्सनल अकाउंट मैनेजर मिलता है जो WhatsApp और कॉल पर आपके हर सवाल और कैंपेन अपडेट के लिए उपलब्ध रहता है।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive FAQ Section -->
+            <div class="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="text-amber-400 font-semibold text-xs uppercase tracking-widest">Got Questions?</span>
+                    <h2 class="font-heading text-3xl font-bold text-white mt-2">Frequently Asked Questions</h2>
+                </div>
+                <div class="space-y-3" id="faq-container">
+                    <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex justify-between items-center font-semibold text-white text-sm sm:text-base">
+                            <span>रिज़ल्ट्स दिखने में कितना समय लगता है?</span>
+                            <i class="fas fa-chevron-down text-indigo-400 transition-transform"></i>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-4 text-slate-400 text-sm leading-relaxed">
+                            Meta (Facebook/Instagram) और Google Ads से पहले 48 से 72 घंटों में ही लीड्स और ट्रैफ़िक आना शुरू हो जाता है। जबकि SEO और ऑर्गेनिक ब्रांड ग्रोथ में मज़बूत रैंकिंग के लिए 2 से 3 महीने का समय लगता है।
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex justify-between items-center font-semibold text-white text-sm sm:text-base">
+                            <span>Free Knowledge-Based Audit में क्या-क्या मिलता है?</span>
+                            <i class="fas fa-chevron-down text-indigo-400 transition-transform"></i>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-4 text-slate-400 text-sm leading-relaxed">
+                            इसमें हम आपकी वेबसाइट की स्पीड, SEO कमियों, सोशल मीडिया प्रोफाइल की एंगेजमेंट, और आपके टॉप 3 कॉम्पिटिटर्स की एड स्ट्रैटेजी का पूरा एनालिसिस करके आपको एक कस्टम ग्रोथ रोडमैप देते हैं—बिल्कुल मुफ्त!
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex justify-between items-center font-semibold text-white text-sm sm:text-base">
+                            <span>क्या छोटे बिज़नेस या स्टार्टअप्स के लिए भी प्लान्स हैं?</span>
+                            <i class="fas fa-chevron-down text-indigo-400 transition-transform"></i>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-4 text-slate-400 text-sm leading-relaxed">
+                            जी हाँ! हमारे पास लोकल बिज़नेस और नए स्टार्टअप्स के लिए बेहद किफायती 'Starter Growth Plan' उपलब्ध है, जिसे आप Services पेज पर देख सकते हैं।
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             PAGE 2: SERVICES & PRICING PAGE
+        ============================================================== -->
+        <section id="page-services" class="page-section py-14 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-indigo-400 font-semibold text-xs uppercase tracking-widest">360° Digital Solutions</span>
+                    <h1 class="font-heading text-3xl sm:text-5xl font-extrabold text-white mt-2 mb-4">Our Digital Marketing Services</h1>
+                    <p class="text-slate-400 text-sm sm:text-base">आपके बिज़नेस को लोकल से नेशनल ब्रांड बनाने के लिए हमारी संपूर्ण डिजिटल मार्केटिंग सेवाएँ।</p>
+                </div>
+
+                <!-- 7 Core Digital Marketing Services Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+                    <!-- Service 1 -->
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl mb-4"><i class="fas fa-bullhorn"></i></div>
+                            <h3 class="font-heading text-xl font-bold text-white mb-2">Performance Marketing (Meta & Google Ads)</h3>
+                            <p class="text-slate-400 text-sm mb-4">हाई-इंटेंट कस्टमर्स को टारगेट करके कम से कम लागत (CPL) में क्वालिटी लीड्स और ई-कॉमर्स सेल्स जेनरेट करें।</p>
+                            <ul class="text-xs text-slate-300 space-y-1.5 mb-6">
+                                <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> Facebook & Instagram Lead/Sales Ads</li>
+                                <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> Google Search, Display & YouTube Ads</li>
+                                <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> Pixel Setup & Retargeting Funnels</li>
+                            </ul>
+                        </div>
+                        <button onclick="bookService('Performance Marketing (Ads)')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-indigo-600 text-white text-sm font-semibold transition">Book This Service</button>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl mb-4"><i class="fas fa-search-dollar"></i></div>
+                            <h3 class="font-heading text-xl font-bold text-white mb-2">Local & National SEO</h3>
+                            <p class="text-slate-400 text-sm mb-4">Google सर्च के पहले पेज पर रैंक करें और बिना बार-बार ऐड्स पर पैसे खर्च किए लगातार फ्री ऑर्गेनिक कस्टमर्स पाएं।</p>
+                            <ul class="text-xs text-slate-300 space-y-1.5 mb-6">
+                                <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> On-Page & Technical Website SEO</li>
+                                <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> High-Authority Backlink Building</li>
+                                <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> Google My Business (GMB) Local Ranking</li>
+                            </ul>
+                        </div>
+                        <button onclick="bookService('Local & National SEO')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-indigo-600 text-white text-sm font-semibold transition">Book This Service</button>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center text-xl mb-4"><i class="fab fa-instagram"></i></div>
+                            <h3 class="font-heading text-xl font-bold text-white mb-2">Social Media & Reels Growth</h3>
+                            <p class="text-slate-400 text-sm mb-4">ट्रेंडिंग रील्स, आकर्षक ग्राफ़िक्स और स्टोरीटेलिंग के ज़रिए आपके ब्रांड को सोशल मीडिया पर एक भरोसेमंद पहचान दिलाना।</p>
+                            <ul class="text-xs text-slate-300 space-y-1.5 mb-6">
+                                <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> Viral Reels Scripting & Editing</li>
+                                <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> Monthly Content Calendar & Posting</li>
+                                <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> Profile Optimization & DM Growth</li>
+                            </ul>
+                        </div>
+                        <button onclick="bookService('Social Media & Reels Growth')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-indigo-600 text-white text-sm font-semibold transition">Book This Service</button>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-xl mb-4"><i class="fas fa-laptop-code"></i></div>
+                            <h3 class="font-heading text-xl font-bold text-white mb-2">High-Converting Web Design</h3>
+                            <p class="text-slate-400 text-sm mb-4">सुपर-फास्ट, मोबाइल-फ्रेंडली बिज़नेस वेबसाइट्स, ई-कॉमर्स स्टोर्स और लैंडिंग पेजेस जो विज़िटर्स को बायर में बदल दें।</p>
+                            <ul class="text-xs text-slate-300 space-y-1.5 mb-6">
+                                <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> Custom Business & Portfolio Websites</li>
+                                <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> Shopify / WooCommerce E-Commerce Stores</li>
+                                <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> High-Speed Ad Landing Pages</li>
+                            </ul>
+                        </div>
+                        <button onclick="bookService('Web Design & Landing Pages')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-indigo-600 text-white text-sm font-semibold transition">Book This Service</button>
+                    </div>
+
+                    <!-- Service 5 -->
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl mb-4"><i class="fab fa-whatsapp"></i></div>
+                            <h3 class="font-heading text-xl font-bold text-white mb-2">WhatsApp & CRM Automation</h3>
+                            <p class="text-slate-400 text-sm mb-4">हर लीड को तुरंत ऑटोमैटिक व्हाट्सएप मैसेज, फॉलो-अप और चैटबॉट के ज़रिए क्लोज़ करने का आधुनिक सिस्टम।</p>
+                            <ul class="text-xs text-slate-300 space-y-1.5 mb-6">
+                                <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> Official WhatsApp API & Chatbot Setup</li>
+                                <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> Automated Lead Follow-up Sequences</li>
+                                <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> Email Marketing & Abandoned Cart Recovery</li>
+                            </ul>
+                        </div>
+                        <button onclick="bookService('WhatsApp & CRM Automation')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-indigo-600 text-white text-sm font-semibold transition">Book This Service</button>
+                    </div>
+
+                    <!-- Service 6 -->
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-xl mb-4"><i class="fas fa-video"></i></div>
+                            <h3 class="font-heading text-xl font-bold text-white mb-2">YouTube & Brand Video Production</h3>
+                            <p class="text-slate-400 text-sm mb-4">प्रोफेशनल वीडियो एडिटिंग, थंबनेल डिज़ाइन और YouTube चैनल ग्रोथ मैनेजमेंट जिससे आपकी अथॉरिटी बढ़े।</p>
+                            <ul class="text-xs text-slate-300 space-y-1.5 mb-6">
+                                <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> High-Retention YouTube & Ad Video Editing</li>
+                                <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> Click-Worthy Thumbnail Designing</li>
+                                <li><i class="fas fa-check text-emerald-400 mr-1.5"></i> Complete Channel SEO & Monetization Strategy</li>
+                            </ul>
+                        </div>
+                        <button onclick="bookService('YouTube & Video Production')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-indigo-600 text-white text-sm font-semibold transition">Book This Service</button>
+                    </div>
+                </div>
+
+                <!-- Transparent Pricing Packages -->
+                <div class="pt-8 border-t border-slate-800">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-amber-400 font-semibold text-xs uppercase tracking-widest">Flexible Packages</span>
+                        <h2 class="font-heading text-3xl font-bold text-white mt-2">Growth Plans Tailored to Your Stage</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                        <!-- Starter Plan -->
+                        <div class="p-7 rounded-3xl bg-slate-900 border border-slate-800 flex flex-col justify-between">
+                            <div>
+                                <div class="text-sm font-semibold text-slate-400 mb-1">Starter Plan</div>
+                                <div class="font-heading text-3xl font-extrabold text-white mb-2">₹14,999 <span class="text-xs font-normal text-slate-400">/ month</span></div>
+                                <p class="text-xs text-slate-400 mb-6">लोकल बिज़नेस और नए स्टार्टअप्स के लिए बेस्ट।</p>
+                                <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                                    <li><i class="fas fa-check text-indigo-400 mr-2"></i> 12 Social Media Posts + 4 Reels</li>
+                                    <li><i class="fas fa-check text-indigo-400 mr-2"></i> Meta (FB/IG) Lead Generation Ads</li>
+                                    <li><i class="fas fa-check text-indigo-400 mr-2"></i> Google My Business Optimization</li>
+                                    <li><i class="fas fa-check text-indigo-400 mr-2"></i> Bi-Weekly Performance Report</li>
+                                </ul>
+                            </div>
+                            <button onclick="bookService('Starter Plan (₹14,999/mo)')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition">Choose Starter</button>
+                        </div>
+
+                        <!-- Growth Plan (Popular) -->
+                        <div class="p-7 rounded-3xl bg-gradient-to-b from-indigo-950/80 to-slate-900 border-2 border-indigo-500 relative flex flex-col justify-between shadow-2xl shadow-indigo-500/10">
+                            <div class="absolute -top-3.5 right-6 px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-extrabold uppercase">Most Popular</div>
+                            <div>
+                                <div class="text-sm font-semibold text-indigo-300 mb-1">Growth Accelerator</div>
+                                <div class="font-heading text-3xl font-extrabold text-white mb-2">₹29,999 <span class="text-xs font-normal text-slate-400">/ month</span></div>
+                                <p class="text-xs text-slate-300 mb-6">तेज़ी से लीड्स और सेल्स स्केल करने वाले ब्रांड्स के लिए।</p>
+                                <ul class="space-y-3 text-sm text-slate-200 mb-8">
+                                    <li><i class="fas fa-check text-amber-400 mr-2"></i> 16 Posts + 8 High-Retention Reels</li>
+                                    <li><i class="fas fa-check text-amber-400 mr-2"></i> Meta Ads + Google Search Ads</li>
+                                    <li><i class="fas fa-check text-amber-400 mr-2"></i> High-Converting Landing Page Included</li>
+                                    <li><i class="fas fa-check text-amber-400 mr-2"></i> Complete On-Page & Local SEO</li>
+                                    <li><i class="fas fa-check text-amber-400 mr-2"></i> Weekly Strategy Call + Live Dashboard</li>
+                                </ul>
+                            </div>
+                            <button onclick="bookService('Growth Accelerator Plan (₹29,999/mo)')" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition shadow-lg">Choose Growth Plan</button>
+                        </div>
+
+                        <!-- Scale Plan -->
+                        <div class="p-7 rounded-3xl bg-slate-900 border border-slate-800 flex flex-col justify-between">
+                            <div>
+                                <div class="text-sm font-semibold text-slate-400 mb-1">Brand Dominance</div>
+                                <div class="font-heading text-3xl font-extrabold text-white mb-2">₹54,999 <span class="text-xs font-normal text-slate-400">/ month</span></div>
+                                <p class="text-xs text-slate-400 mb-6">E-Commerce और एस्टैब्लिश्ड कंपनियों के लिए फुल-स्टैक टीम।</p>
+                                <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                                    <li><i class="fas fa-check text-indigo-400 mr-2"></i> 25 Posts + 15 Reels + YouTube Videos</li>
+                                    <li><i class="fas fa-check text-indigo-400 mr-2"></i> Multi-Channel Ads (Meta, Google, YT)</li>
+                                    <li><i class="fas fa-check text-indigo-400 mr-2"></i> WhatsApp & Email Automation Funnel</li>
+                                    <li><i class="fas fa-check text-indigo-400 mr-2"></i> Full National SEO & PR Backlinks</li>
+                                    <li><i class="fas fa-check text-indigo-400 mr-2"></i> Dedicated Senior Growth Strategist</li>
+                                </ul>
+                            </div>
+                            <button onclick="bookService('Brand Dominance Plan (₹54,999/mo)')" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition">Choose Scale Plan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             PAGE 3: PORTFOLIO & CASE STUDIES PAGE
+        ============================================================== -->
+        <section id="page-portfolio" class="page-section py-14 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="text-amber-400 font-semibold text-xs uppercase tracking-widest">Proven Track Record</span>
+                    <h1 class="font-heading text-3xl sm:text-5xl font-extrabold text-white mt-2 mb-4">Real Results & Case Studies</h1>
+                    <p class="text-slate-400 text-sm sm:text-base">देखिए कैसे हमने अलग-अलग इंडस्ट्रीज़ के क्लाइंट्स के बिज़नेस को कई गुना बढ़ाया।</p>
+                </div>
+
+                <!-- Portfolio Filter Tabs -->
+                <div class="flex flex-wrap justify-center gap-2 mb-10">
+                    <button onclick="filterPortfolio('all', this)" class="portfolio-filter-btn px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-semibold transition">All Case Studies</button>
+                    <button onclick="filterPortfolio('ads', this)" class="portfolio-filter-btn px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:border-indigo-500 text-xs sm:text-sm font-semibold transition">Paid Ads & ROAS</button>
+                    <button onclick="filterPortfolio('seo', this)" class="portfolio-filter-btn px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:border-indigo-500 text-xs sm:text-sm font-semibold transition">SEO & Local Growth</button>
+                    <button onclick="filterPortfolio('social', this)" class="portfolio-filter-btn px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:border-indigo-500 text-xs sm:text-sm font-semibold transition">Social Media & Web</button>
+                </div>
+
+                <!-- Case Study Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="portfolio-grid">
+                    <!-- Case 1 -->
+                    <div class="portfolio-card p-6 sm:p-8 rounded-3xl bg-slate-900 border border-slate-800" data-category="ads">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 text-xs font-bold">E-Commerce Fashion Brand</span>
+                            <span class="text-xs text-slate-400">Duration: 90 Days</span>
+                        </div>
+                        <h3 class="font-heading text-2xl font-bold text-white mb-3">Scaled Monthly Revenue from ₹1.8L to ₹9.4L</h3>
+                        <p class="text-slate-400 text-sm mb-6">हमने इनके Shopify स्टोर की स्पीड ऑप्टिमाइज़ की और हाई-कन्वर्टिंग UGC वीडियो ऐड्स के साथ Meta Retargeting फनल चलाया।</p>
+                        <div class="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-950 border border-slate-800/80 mb-5">
+                            <div>
+                                <div class="text-xs text-slate-400">Before</div>
+                                <div class="font-bold text-slate-300 text-sm sm:text-base">1.4x ROAS</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-emerald-400">After</div>
+                                <div class="font-extrabold text-emerald-400 text-sm sm:text-base">4.8x ROAS</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-amber-400">Cost/Purchase</div>
+                                <div class="font-extrabold text-amber-400 text-sm sm:text-base">-54% Drop</div>
+                            </div>
+                        </div>
+                        <p class="text-xs italic text-slate-400">"Shivay Growth Studio ने हमारे एड बजट को बर्बाद होने से बचाया और सेल्स 5 गुना कर दी।" — <strong class="text-slate-200">Aarav Mehta, Founder</strong></p>
+                    </div>
+
+                    <!-- Case 2 -->
+                    <div class="portfolio-card p-6 sm:p-8 rounded-3xl bg-slate-900 border border-slate-800" data-category="ads">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-bold">Real Estate Developer</span>
+                            <span class="text-xs text-slate-400">Duration: 60 Days</span>
+                        </div>
+                        <h3 class="font-heading text-2xl font-bold text-white mb-3">Generated 420+ Qualified Site-Visit Leads</h3>
+                        <p class="text-slate-400 text-sm mb-6">कस्टम लैंडिंग पेज, OTP वेरिफिकेशन और Google + Meta लीड ऐड्स की मदद से प्रीमियम फ्लैट्स के लिए जेनुइन बायर्स लाए।</p>
+                        <div class="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-950 border border-slate-800/80 mb-5">
+                            <div>
+                                <div class="text-xs text-slate-400">Avg. CPL</div>
+                                <div class="font-extrabold text-white text-sm sm:text-base">₹145 / Lead</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-emerald-400">Site Visits</div>
+                                <div class="font-extrabold text-emerald-400 text-sm sm:text-base">85+ Families</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-indigo-400">Units Sold</div>
+                                <div class="font-extrabold text-indigo-400 text-sm sm:text-base">14 Flats</div>
+                            </div>
+                        </div>
+                        <p class="text-xs italic text-slate-400">"पिछली एजेंसियों से सिर्फ फेक लीड्स आती थीं, लेकिन यहाँ से हमें असली साइट विज़िट्स मिलीं।" — <strong class="text-slate-200">Vikram Singhania, Director</strong></p>
+                    </div>
+
+                    <!-- Case 3 -->
+                    <div class="portfolio-card p-6 sm:p-8 rounded-3xl bg-slate-900 border border-slate-800" data-category="seo">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-bold">Dental & Skin Clinic</span>
+                            <span class="text-xs text-slate-400">Duration: 4 Months</span>
+                        </div>
+                        <h3 class="font-heading text-2xl font-bold text-white mb-3">Ranked #1 on Google Maps & Local Search</h3>
+                        <p class="text-slate-400 text-sm mb-6">लोकल SEO और Google My Business ऑप्टिमाइज़ेशन के ज़रिए शहर के टॉप 15 कीवर्ड्स पर #1 रैंकिंग हासिल की।</p>
+                        <div class="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-950 border border-slate-800/80 mb-5">
+                            <div>
+                                <div class="text-xs text-slate-400">Monthly Calls</div>
+                                <div class="font-extrabold text-emerald-400 text-sm sm:text-base">310+ Calls</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-amber-400">Organic Traffic</div>
+                                <div class="font-extrabold text-amber-400 text-sm sm:text-base">+380% Growth</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-indigo-400">Ad Spend</div>
+                                <div class="font-extrabold text-indigo-400 text-sm sm:text-base">₹0 (100% Organic)</div>
+                            </div>
+                        </div>
+                        <p class="text-xs italic text-slate-400">"अब हमारे क्लिनिक में रोज़ाना Google सर्च से नए पेशेंट्स के अपॉइंटमेंट आ रहे हैं।" — <strong class="text-slate-200">Dr. Neha Kapoor</strong></p>
+                    </div>
+
+                    <!-- Case 4 -->
+                    <div class="portfolio-card p-6 sm:p-8 rounded-3xl bg-slate-900 border border-slate-800" data-category="social">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="px-3 py-1 rounded-full bg-pink-500/10 text-pink-400 text-xs font-bold">EdTech & Coaching Startup</span>
+                            <span class="text-xs text-slate-400">Duration: 75 Days</span>
+                        </div>
+                        <h3 class="font-heading text-2xl font-bold text-white mb-3">0 to 45K Organic Instagram Followers & 1,200+ Course Sales</h3>
+                        <p class="text-slate-400 text-sm mb-6">वायरल एजुकेशनल रील्स स्ट्रैटेजी और ऑटोमैटिक WhatsApp वेबिनार फनल बनाकर रिकॉर्ड कोर्स एनरोलमेंट किए।</p>
+                        <div class="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-950 border border-slate-800/80 mb-5">
+                            <div>
+                                <div class="text-xs text-slate-400">Reels Views</div>
+                                <div class="font-extrabold text-pink-400 text-sm sm:text-base">4.5 Million+</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-emerald-400">Followers</div>
+                                <div class="font-extrabold text-emerald-400 text-sm sm:text-base">+45,000</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-amber-400">Course Sales</div>
+                                <div class="font-extrabold text-amber-400 text-sm sm:text-base">1,240 Students</div>
+                            </div>
+                        </div>
+                        <p class="text-xs italic text-slate-400">"उनकी रील्स स्क्रिप्टिंग और एडिटिंग ने हमें रातों-रात हमारे निश में फेमस कर दिया।" — <strong class="text-slate-200">Rohan Verma, Educator</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             PAGE 4: GALLERY PAGE (CREATIVE SHOWCASE + LIGHTBOX)
+        ============================================================== -->
+        <section id="page-gallery" class="page-section py-14 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="text-indigo-400 font-semibold text-xs uppercase tracking-widest">Creative Showcase</span>
+                    <h1 class="font-heading text-3xl sm:text-5xl font-extrabold text-white mt-2 mb-4">Our Work & Creative Gallery</h1>
+                    <p class="text-slate-400 text-sm sm:text-base">हमारे द्वारा डिज़ाइन किए गए हाई-कन्वर्टिंग Ad Creatives, वेबसाइट UI और सोशल मीडिया कैंपेन्स की एक झलक। (ज़ूम करने के लिए किसी भी कार्ड पर टैप करें)</p>
+                </div>
+
+                <!-- Gallery Filter Buttons -->
+                <div class="flex flex-wrap justify-center gap-2 mb-10">
+                    <button onclick="filterGallery('all', this)" class="gallery-filter-btn px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-semibold transition">All Creatives</button>
+                    <button onclick="filterGallery('ad-creative', this)" class="gallery-filter-btn px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-xs sm:text-sm font-semibold transition">Ad Creatives</button>
+                    <button onclick="filterGallery('web-ui', this)" class="gallery-filter-btn px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-xs sm:text-sm font-semibold transition">Web & UI Design</button>
+                    <button onclick="filterGallery('social-post', this)" class="gallery-filter-btn px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-xs sm:text-sm font-semibold transition">Social Media Branding</button>
+                </div>
+
+                <!-- Gallery Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Item 1 -->
+                    <div onclick="openLightbox('E-Commerce Festive Sale Ad Creative', 'Meta Carousel & Story Ad — 5.1x ROAS', 'from-indigo-600 via-purple-600 to-pink-600', 'fa-shopping-bag')" class="gallery-item cursor-pointer group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-indigo-500 transition" data-category="ad-creative">
+                        <div class="h-56 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 p-6 flex flex-col justify-between relative">
+                            <span class="self-start px-2.5 py-1 rounded-md bg-black/30 backdrop-blur-sm text-white text-[11px] font-bold">AD CREATIVE</span>
+                            <div class="text-white">
+                                <i class="fas fa-shopping-bag text-3xl mb-2 opacity-90"></i>
+                                <h4 class="font-heading font-extrabold text-xl">50% OFF Festive Drop</h4>
+                                <p class="text-xs text-white/80">High-CTR Instagram Story Ad</p>
+                            </div>
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                                <span class="px-4 py-2 rounded-full bg-white text-slate-950 text-xs font-bold"><i class="fas fa-search-plus mr-1"></i> Preview</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-white text-base">D2C Fashion Festive Campaign</h3>
+                            <p class="text-xs text-slate-400 mt-1">Meta Ads • 3.8% Click-Through Rate</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div onclick="openLightbox('Luxury Real Estate Landing Page UI', 'Conversion-Engineered Web Design', 'from-slate-800 via-amber-900/60 to-slate-900', 'fa-building')" class="gallery-item cursor-pointer group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-indigo-500 transition" data-category="web-ui">
+                        <div class="h-56 bg-gradient-to-br from-slate-800 via-amber-900/60 to-slate-900 p-6 flex flex-col justify-between relative">
+                            <span class="self-start px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 text-[11px] font-bold">WEB DESIGN</span>
+                            <div class="text-white">
+                                <i class="fas fa-building text-3xl text-amber-400 mb-2"></i>
+                                <h4 class="font-heading font-extrabold text-xl">Skyline Villas Portal</h4>
+                                <p class="text-xs text-slate-300">Fast Mobile Landing Page + Lead Form</p>
+                            </div>
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                                <span class="px-4 py-2 rounded-full bg-white text-slate-950 text-xs font-bold"><i class="fas fa-search-plus mr-1"></i> Preview</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-white text-base">Real Estate Lead Funnel UI</h3>
+                            <p class="text-xs text-slate-400 mt-1">Web UI/UX • 24% Landing Page Conversion</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div onclick="openLightbox('FinTech Viral Carousel Series', 'Instagram Educational Branding', 'from-emerald-600 via-teal-700 to-cyan-800', 'fa-chart-line')" class="gallery-item cursor-pointer group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-indigo-500 transition" data-category="social-post">
+                        <div class="h-56 bg-gradient-to-br from-emerald-600 via-teal-700 to-cyan-800 p-6 flex flex-col justify-between relative">
+                            <span class="self-start px-2.5 py-1 rounded-md bg-black/30 text-white text-[11px] font-bold">SOCIAL MEDIA</span>
+                            <div class="text-white">
+                                <i class="fas fa-chart-line text-3xl mb-2 opacity-90"></i>
+                                <h4 class="font-heading font-extrabold text-xl">5 Money Rules Carousel</h4>
+                                <p class="text-xs text-white/80">18K+ Saves & 42K+ Shares</p>
+                            </div>
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                                <span class="px-4 py-2 rounded-full bg-white text-slate-950 text-xs font-bold"><i class="fas fa-search-plus mr-1"></i> Preview</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-white text-base">FinTech Brand Identity & Posts</h3>
+                            <p class="text-xs text-slate-400 mt-1">Instagram Branding • Viral Reach</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div onclick="openLightbox('SaaS Product Explainer Ad', 'Google & YouTube Performance Ad', 'from-blue-600 via-indigo-700 to-violet-800', 'fa-rocket')" class="gallery-item cursor-pointer group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-indigo-500 transition" data-category="ad-creative">
+                        <div class="h-56 bg-gradient-to-br from-blue-600 via-indigo-700 to-violet-800 p-6 flex flex-col justify-between relative">
+                            <span class="self-start px-2.5 py-1 rounded-md bg-black/30 text-white text-[11px] font-bold">AD CREATIVE</span>
+                            <div class="text-white">
+                                <i class="fas fa-rocket text-3xl mb-2 opacity-90"></i>
+                                <h4 class="font-heading font-extrabold text-xl">Automate Your CRM</h4>
+                                <p class="text-xs text-white/80">B2B LinkedIn & Meta Lead Ad</p>
+                            </div>
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                                <span class="px-4 py-2 rounded-full bg-white text-slate-950 text-xs font-bold"><i class="fas fa-search-plus mr-1"></i> Preview</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-white text-base">B2B SaaS Demo Booking Ad</h3>
+                            <p class="text-xs text-slate-400 mt-1">Paid Acquisition • 3.4x Pipeline ROI</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div onclick="openLightbox('Wellness & Ayurveda Shopify Store', 'Complete E-Commerce Store Redesign', 'from-amber-600 via-orange-700 to-red-800', 'fa-leaf')" class="gallery-item cursor-pointer group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-indigo-500 transition" data-category="web-ui">
+                        <div class="h-56 bg-gradient-to-br from-amber-600 via-orange-700 to-red-800 p-6 flex flex-col justify-between relative">
+                            <span class="self-start px-2.5 py-1 rounded-md bg-black/30 text-white text-[11px] font-bold">WEB DESIGN</span>
+                            <div class="text-white">
+                                <i class="fas fa-leaf text-3xl mb-2 opacity-90"></i>
+                                <h4 class="font-heading font-extrabold text-xl">VedaPure E-Store</h4>
+                                <p class="text-xs text-white/80">One-Click Checkout & Upsell Bundle</p>
+                            </div>
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                                <span class="px-4 py-2 rounded-full bg-white text-slate-950 text-xs font-bold"><i class="fas fa-search-plus mr-1"></i> Preview</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-white text-base">D2C Ayurveda E-Commerce Website</h3>
+                            <p class="text-xs text-slate-400 mt-1">Shopify Plus • +42% Average Order Value</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 6 -->
+                    <div onclick="openLightbox('Restaurant & Cafe Reels Campaign', 'Local Footfall & Influencer Content', 'from-rose-600 via-pink-700 to-purple-800', 'fa-utensils')" class="gallery-item cursor-pointer group rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 hover:border-indigo-500 transition" data-category="social-post">
+                        <div class="h-56 bg-gradient-to-br from-rose-600 via-pink-700 to-purple-800 p-6 flex flex-col justify-between relative">
+                            <span class="self-start px-2.5 py-1 rounded-md bg-black/30 text-white text-[11px] font-bold">SOCIAL MEDIA</span>
+                            <div class="text-white">
+                                <i class="fas fa-utensils text-3xl mb-2 opacity-90"></i>
+                                <h4 class="font-heading font-extrabold text-xl">Weekend Food Fest Reels</h4>
+                                <p class="text-xs text-white/80">Local Geo-Targeted Viral Content</p>
+                            </div>
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                                <span class="px-4 py-2 rounded-full bg-white text-slate-950 text-xs font-bold"><i class="fas fa-search-plus mr-1"></i> Preview</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-white text-base">Hospitality & Cafe Social Growth</h3>
+                            <p class="text-xs text-slate-400 mt-1">Reels Production • Sold-Out Weekends</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             PAGE 5: CONTACT US PAGE
+        ============================================================== -->
+        <section id="page-contact" class="page-section py-14 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-indigo-400 font-semibold text-xs uppercase tracking-widest">Start A Conversation</span>
+                    <h1 class="font-heading text-3xl sm:text-5xl font-extrabold text-white mt-2 mb-3">Contact Shivay Growth Studio</h1>
+                    <p class="text-slate-400 text-sm sm:text-base">अपने बिज़नेस को अगले स्तर पर ले जाने के लिए आज ही हमसे जुड़ें।</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                    <!-- Contact Info & Direct Buttons -->
+                    <div class="lg:col-span-2 space-y-5">
+                        <div class="p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-5">
+                            <h3 class="font-heading text-xl font-bold text-white">Direct Connect</h3>
+                            
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center shrink-0"><i class="fas fa-envelope"></i></div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Email Us</div>
+                                    <div class="text-sm font-semibold text-white">hello@shivaygrowthstudio.in</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0"><i class="fas fa-phone-alt"></i></div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Phone & WhatsApp</div>
+                                    <div class="text-sm font-semibold text-white">+91 98765 43210</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0"><i class="fas fa-map-marker-alt"></i></div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Studio Location</div>
+                                    <div class="text-sm font-semibold text-white">2nd Floor, Growth Hub, India (Serving Clients Worldwide)</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center shrink-0"><i class="fas fa-clock"></i></div>
+                                <div>
+                                    <div class="text-xs text-slate-400">Working Hours</div>
+                                    <div class="text-sm font-semibold text-white">Mon – Sat: 10:00 AM – 7:00 PM IST</div>
+                                </div>
+                            </div>
+
+                            <!-- Instant Action Buttons -->
+                            <div class="pt-3 grid grid-cols-2 gap-3">
+                                <a href="https://wa.me/919876543210?text=Hi%20Shivay%20Growth%20Studio,%20I%20want%20to%20grow%20my%20business!" target="_blank" class="py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold text-center transition flex items-center justify-center gap-1.5">
+                                    <i class="fab fa-whatsapp text-base"></i> WhatsApp Chat
+                                </a>
+                                <a href="tel:+919876543210" class="py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold text-center transition flex items-center justify-center gap-1.5">
+                                    <i class="fas fa-phone"></i> Call Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inquiry Form -->
+                    <div class="lg:col-span-3 p-6 sm:p-8 rounded-3xl bg-slate-900 border border-slate-800">
+                        <h3 class="font-heading text-xl font-bold text-white mb-5">Send Us a Message</h3>
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-400 mb-1.5">Full Name *</label>
+                                    <input type="text" required placeholder="Enter your name" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-indigo-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-400 mb-1.5">Phone / WhatsApp Number *</label>
+                                    <input type="tel" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-indigo-500">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-400 mb-1.5">Business / Brand Name</label>
+                                    <input type="text" placeholder="Your Company Name" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-indigo-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-400 mb-1.5">Service Interested In</label>
+                                    <select id="contact-service-select" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-indigo-500">
+                                        <option value="Complete Digital Marketing">Complete Digital Marketing</option>
+                                        <option value="Performance Marketing (Ads)">Performance Marketing (Meta & Google Ads)</option>
+                                        <option value="Local & National SEO">Local & National SEO</option>
+                                        <option value="Social Media & Reels Growth">Social Media & Reels Growth</option>
+                                        <option value="Web Design & Landing Pages">Web Design & Landing Pages</option>
+                                        <option value="WhatsApp & CRM Automation">WhatsApp & CRM Automation</option>
+                                        <option value="YouTube & Video Production">YouTube & Video Production</option>
+                                        <option value="Starter Plan (₹14,999/mo)">Starter Plan (₹14,999/mo)</option>
+                                        <option value="Growth Accelerator Plan (₹29,999/mo)">Growth Accelerator Plan (₹29,999/mo)</option>
+                                        <option value="Brand Dominance Plan (₹54,999/mo)">Brand Dominance Plan (₹54,999/mo)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-slate-400 mb-1.5">Project Goals & Details</label>
+                                <textarea rows="4" placeholder="अपने बिज़नेस और मार्केटिंग गोल के बारे में लिखें..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-indigo-500"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm sm:text-base transition shadow-lg shadow-indigo-600/25">
+                                Submit Inquiry <i class="fas fa-paper-plane ml-1.5"></i>
+                            </button>
+                        </form>
+
+                        <div id="contact-success-msg" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm text-center">
+                            <i class="fas fa-check-circle mr-1"></i> धन्यवाद! आपका संदेश <strong>Shivay Growth Studio</strong> को मिल गया है। हमारे स्ट्रेटेजिस्ट जल्द ही आपसे संपर्क करेंगे।
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             PAGE 6: TERMS & CONDITIONS PAGE
+        ============================================================== -->
+        <section id="page-terms" class="page-section py-14 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto p-6 sm:p-10 rounded-3xl bg-slate-900 border border-slate-800">
+                <span class="text-indigo-400 font-semibold text-xs uppercase tracking-widest">Service Agreement</span>
+                <h1 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-2">Terms & Conditions</h1>
+                <p class="text-xs text-slate-400 mb-8">Last Updated: December 2026 • Shivay Growth Studio (India)</p>
+
+                <div class="space-y-6 text-slate-300 text-sm leading-relaxed">
+                    <div>
+                        <h3 class="font-heading text-lg font-bold text-white mb-2">1. Scope of Digital Marketing Services</h3>
+                        <p>Shivay Growth Studio agrees to provide digital marketing, advertising management, SEO, social media, and web development services as outlined in the mutually agreed proposal or selected monthly package. Any additional deliverables outside the agreed scope will be billed separately.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-lg font-bold text-white mb-2">2. Ad Spend & Third-Party Platform Billing</h3>
+                        <p>Agency management fees do not include actual advertising budgets paid to third-party platforms such as Meta (Facebook/Instagram), Google Ads, LinkedIn, or YouTube. All ad spend is paid directly by the client via their connected billing method on those platforms.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-lg font-bold text-white mb-2">3. Payment Terms & Billing Cycle</h3>
+                        <p>Monthly retainer packages are billed 100% in advance prior to the commencement of work each month. For website development projects, 50% advance is required to initiate design and 50% upon final staging approval before live deployment.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-lg font-bold text-white mb-2">4. Client Responsibilities & Approvals</h3>
+                        <p>Timely delivery of campaigns depends on prompt provision of brand assets, product details, ad account access, and content approvals by the client. Delays in client feedback may shift campaign launch timelines accordingly.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-lg font-bold text-white mb-2">5. Intellectual Property Rights</h3>
+                        <p>Upon receipt of full payment, all custom creatives, ad copies, landing pages, and source code created specifically for the client become the intellectual property of the client. Shivay Growth Studio retains the right to showcase non-confidential campaign metrics in its portfolio.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-lg font-bold text-white mb-2">6. Cancellation & Notice Period</h3>
+                        <p>Either party may terminate a monthly retainer agreement by providing a written notice at least 15 days prior to the next billing cycle.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================================================
+             PAGE 7: LEGAL PAGE (PRIVACY POLICY, REFUND & DISCLAIMER)
+        ============================================================== -->
+        <section id="page-legal" class="page-section py-14 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto p-6 sm:p-10 rounded-3xl bg-slate-900 border border-slate-800">
+                <span class="text-amber-400 font-semibold text-xs uppercase tracking-widest">Compliance & Transparency</span>
+                <h1 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-2">Legal Policies & Disclaimers</h1>
+                <p class="text-xs text-slate-400 mb-8">Privacy Policy • Refund Policy • Earnings & Ad Results Disclaimer</p>
+
+                <div class="space-y-6 text-slate-300 text-sm leading-relaxed">
+                    <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800">
+                        <h3 class="font-heading text-lg font-bold text-white mb-2"><i class="fas fa-user-shield text-indigo-400 mr-2"></i>1. Privacy Policy (Data Protection)</h3>
+                        <p>Shivay Growth Studio respects your privacy. Information collected through our Free Audit tool or Contact forms (Name, Phone Number, Email, Website URL) is strictly used to prepare your marketing audit and communicate regarding our services. We never sell, rent, or trade your personal or business data to third parties.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800">
+                        <h3 class="font-heading text-lg font-bold text-white mb-2"><i class="fas fa-exclamation-triangle text-amber-400 mr-2"></i>2. Marketing & Ad Results Disclaimer</h3>
+                        <p>While Shivay Growth Studio uses proven data-driven strategies to maximize your Return on Ad Spend (ROAS) and organic rankings, digital marketing outcomes depend on multiple external factors including market demand, product pricing, sales team follow-up, and platform algorithm updates (Google/Meta). Past case study results do not guarantee identical future numbers for every business.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800">
+                        <h3 class="font-heading text-lg font-bold text-white mb-2"><i class="fas fa-undo-alt text-emerald-400 mr-2"></i>3. Refund & Revision Policy</h3>
+                        <p>Because digital marketing involves dedicated human expertise, creative production, and strategic hours, fees paid for services already rendered or active monthly retainers are non-refundable. However, we offer unlimited creative revisions during the approval phase to ensure 100% satisfaction with your campaigns.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800">
+                        <h3 class="font-heading text-lg font-bold text-white mb-2"><i class="fas fa-gavel text-purple-400 mr-2"></i>4. Governing Law & Jurisdiction</h3>
+                        <p>All agreements, policies, and disputes arising out of the use of Shivay Growth Studio's website or services shall be governed by and construed in accordance with the laws of India.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FREE KNOWLEDGE-BASED AUDIT MODAL ==================== -->
+    <div id="audit-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl my-8">
+            <button onclick="closeAuditModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- Audit Form Step -->
+            <div id="audit-form-step">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-bold mb-3">
+                    <i class="fas fa-brain"></i> AI + Expert Knowledge Audit
+                </div>
+                <h3 class="font-heading text-2xl font-extrabold text-white mb-2">Get Your Free Growth Audit</h3>
+                <p class="text-slate-400 text-xs sm:text-sm mb-5">अपनी डिटेल्स भरें और तुरंत जानें कि आपके बिज़नेस में कहाँ ग्रोथ की गुंजाइश है।</p>
+
+                <form id="audit-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Brand / Business Name *</label>
+                        <input type="text" id="audit-brand" required placeholder="e.g. Royal Jewellers" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Website URL or Instagram Handle *</label>
+                        <input type="text" id="audit-url" required placeholder="e.g. @yourbrand or www.yourbrand.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">Primary Growth Goal *</label>
+                            <select id="audit-goal" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-xs sm:text-sm focus:border-amber-500 focus:outline-none">
+                                <option value="leads">More High-Quality Leads</option>
+                                <option value="sales">E-Commerce Online Sales</option>
+                                <option value="seo">Google Top Ranking (SEO)</option>
+                                <option value="social">Instagram Followers & Reels</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1">WhatsApp Number *</label>
+                            <input type="tel" id="audit-phone" required placeholder="+91 98765 43210" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:border-amber-500 focus:outline-none">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-110 text-slate-950 font-extrabold text-sm transition shadow-lg">
+                        Generate Instant Knowledge Audit <i class="fas fa-magic ml-1"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Instant Knowledge-Based Audit Result Step -->
+            <div id="audit-result-step" class="hidden">
+                <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm mb-2">
+                    <i class="fas fa-check-circle"></i> Instant Audit Generated!
+                </div>
+                <h3 class="font-heading text-xl font-extrabold text-white mb-1" id="audit-result-title">Growth Blueprint</h3>
+                <p class="text-xs text-slate-400 mb-4">आपके चुने गए लक्ष्य के आधार पर हमारे एक्सपर्ट्स की 4-स्टेप रेकमेंडेशन:</p>
+
+                <div id="audit-checklist" class="space-y-2.5 text-xs sm:text-sm text-slate-200 bg-slate-950 p-4 rounded-2xl border border-slate-800 mb-5">
+                    <!-- Dynamic items injected via JS -->
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <a id="audit-whatsapp-link" href="#" target="_blank" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm text-center transition">
+                        <i class="fab fa-whatsapp mr-1"></i> Get Full PDF Report on WhatsApp
+                    </a>
+                    <button onclick="resetAuditModal()" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">
+                        Re-Check
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== GALLERY LIGHTBOX MODAL ==================== -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <div id="lightbox-banner" class="h-64 bg-gradient-to-br from-indigo-600 to-purple-600 p-8 flex flex-col justify-center items-center text-center text-white">
+                <i id="lightbox-icon" class="fas fa-rocket text-5xl mb-4"></i>
+                <h3 id="lightbox-title" class="font-heading text-2xl font-extrabold">Project Title</h3>
+                <p id="lightbox-subtitle" class="text-xs text-white/85 mt-2">Project Details</p>
+            </div>
+            <div class="p-5 flex justify-between items-center bg-slate-900">
+                <button onclick="closeLightbox(); navigateTo('contact');" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">Want Similar Results?</button>
+                <button onclick="closeLightbox()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY FLOATING WHATSAPP BUTTON ==================== -->
+    <a href="https://wa.me/919876543210?text=Hello%20Shivay%20Growth%20Studio!%20I%20visited%20your%20website%20and%20want%20to%20discuss%20digital%20marketing%20services." target="_blank" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl shadow-emerald-500/40 flex items-center justify-center text-2xl transition-transform hover:scale-110">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-auto">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-slate-800/80">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-3">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-600 to-amber-500 flex items-center justify-center text-white font-bold">S</div>
+                        <span class="font-heading font-bold text-lg text-white">Shivay <span class="text-indigo-400">Growth Studio</span></span>
+                    </div>
+                    <p class="text-slate-400 text-xs sm:text-sm max-w-md leading-relaxed mb-4">
+                        आपके बिज़नेस को डिजिटल दुनिया में तेज़ी से स्केल करने वाला भरोसेमंद ग्रोथ पार्टनर। Performance Ads, SEO, Social Media और High-Converting Websites।
+                    </p>
+                    <div class="flex space-x-4 text-slate-400 text-lg">
+                        <a href="#" class="hover:text-indigo-400 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-indigo-400 transition"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="hover:text-indigo-400 transition"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="hover:text-indigo-400 transition"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm mb-3">Quick Pages</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><button onclick="navigateTo('home')" class="hover:text-indigo-400">Home</button></li>
+                        <li><button onclick="navigateTo('services')" class="hover:text-indigo-400">Services & Pricing</button></li>
+                        <li><button onclick="navigateTo('portfolio')" class="hover:text-indigo-400">Portfolio & Case Studies</button></li>
+                        <li><button onclick="navigateTo('gallery')" class="hover:text-indigo-400">Creative Gallery</button></li>
+                        <li><button onclick="navigateTo('contact')" class="hover:text-indigo-400">Contact Us</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm mb-3">Legal & Audit</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><button onclick="openAuditModal()" class="text-amber-400 hover:underline font-semibold">Free Knowledge Audit</button></li>
+                        <li><button onclick="navigateTo('terms')" class="hover:text-indigo-400">Terms & Conditions</button></li>
+                        <li><button onclick="navigateTo('legal')" class="hover:text-indigo-400">Privacy Policy & Legal</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+                <div>© 2026 Shivay Growth Studio. All Rights Reserved.</div>
+                <div>Crafted for High-Growth Brands in India 🇮🇳</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // 1. Single-Page Multi-Tab Navigation Logic
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            // Show target page
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+            // Update active nav highlight
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                if (btn.dataset.page === pageId) {
+                    btn.classList.add('text-indigo-400', 'font-bold');
+                } else {
+                    btn.classList.remove('text-indigo-400', 'font-bold');
+                }
+            });
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+            // Scroll smoothly to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize default active link
+        navigateTo('home');
+
+        // 2. Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+        mobileBtn.addEventListener('click', toggleMobileMenu);
+
+        // 3. FAQ Accordion Toggle
+        function toggleFaq(btn) {
+            const answer = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            answer.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // 4. Book Service Shortcut -> Jumps to Contact & Auto-Selects Service
+        function bookService(serviceName) {
+            navigateTo('contact');
+            const select = document.getElementById('contact-service-select');
+            if (select) {
+                for (let i = 0; i < select.options.length; i++) {
+                    if (select.options[i].value === serviceName) {
+                        select.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+        }
+
+        // 5. Portfolio Category Filtering
+        function filterPortfolio(category, btn) {
+            document.querySelectorAll('.portfolio-filter-btn').forEach(b => {
+                b.classList.remove('bg-indigo-600', 'text-white');
+                b.classList.add('bg-slate-900', 'text-slate-300');
+            });
+            btn.classList.remove('bg-slate-900', 'text-slate-300');
+            btn.classList.add('bg-indigo-600', 'text-white');
+
+            document.querySelectorAll('.portfolio-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 6. Gallery Category Filtering & Lightbox
+        function filterGallery(category, btn) {
+            document.querySelectorAll('.gallery-filter-btn').forEach(b => {
+                b.classList.remove('bg-indigo-600', 'text-white');
+                b.classList.add('bg-slate-900', 'text-slate-300');
+            });
+            btn.classList.remove('bg-slate-900', 'text-slate-300');
+            btn.classList.add('bg-indigo-600', 'text-white');
+
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function openLightbox(title, subtitle, gradientClasses, iconClass) {
+            const modal = document.getElementById('lightbox-modal');
+            const banner = document.getElementById('lightbox-banner');
+            banner.className = `h-64 bg-gradient-to-br ${gradientClasses} p-8 flex flex-col justify-center items-center text-center text-white`;
+            document.getElementById('lightbox-title').textContent = title;
+            document.getElementById('lightbox-subtitle').textContent = subtitle;
+            document.getElementById('lightbox-icon').className = `fas ${iconClass} text-5xl mb-4`;
+            modal.classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
+        // 7. Free Knowledge-Based Audit Modal Logic
+        function openAuditModal() {
+            document.getElementById('audit-modal').classList.remove('hidden');
+        }
+        function closeAuditModal() {
+            document.getElementById('audit-modal').classList.add('hidden');
+        }
+        function resetAuditModal() {
+            document.getElementById('audit-form-step').classList.remove('hidden');
+            document.getElementById('audit-result-step').classList.add('hidden');
+            document.getElementById('audit-form').reset();
+        }
+
+        const knowledgeRecommendations = {
+            leads: [
+                "✅ <strong>High-Intent Landing Page:</strong> सीधा होमपेज पर ट्रैफ़िक भेजने के बजाय एक डेडिकेटेड लीड-कैप्चर पेज बनाएं (कन्वर्ज़न 2.5x बढ़ता है)।",
+                "✅ <strong>Meta Lead Form + WhatsApp Automation:</strong> लीड भरते ही 5 सेकंड में ऑटोमैटिक WhatsApp ब्रोशर भेजें।",
+                "✅ <strong>Google High-Buyer Keywords:</strong> 'Near me' और 'Best service' वाले कीवर्ड्स पर Search Ads चलाएं।",
+                "✅ <strong>Retargeting Video Ads:</strong> जिन लोगों ने आपकी प्रोफाइल देखी पर फॉर्म नहीं भरा, उन्हें टेस्टिमोनियल ऐड्स दिखाएं।"
+            ],
+            sales: [
+                "✅ <strong>Speed & Mobile Checkout Fix:</strong> वेबसाइट लोड टाइम 2.5 सेकंड से कम रखें ताकि कार्ट ड्रॉप-ऑफ कम हो।",
+                "✅ <strong>UGC Video Hooks:</strong> पहले 3 सेकंड में प्रॉब्लम-सॉल्यूशन दिखाने वाले वीडियो ऐड्स से ROAS 3x+ करें।",
+                "✅ <strong>Abandoned Cart WhatsApp Recovery:</strong> चेकआउट छोड़ने वाले कस्टमर्स को 15 मिनट में डिस्काउंट रिमाइंडर भेजें।",
+                "✅ <strong>Catalog & Dynamic Retargeting:</strong> विज़िटर्स को वही प्रोडक्ट दोबारा दिखाएं जो उन्होंने देखा था।"
+            ],
+            seo: [
+                "✅ <strong>Google My Business (GMB) Dominance:</strong> लोकल मैप पैक में टॉप 3 में आने के लिए साप्ताहिक पोस्ट और कीवर्ड रिव्यूज़ जोड़ें।",
+                "✅ <strong>Core Web Vitals & Technical Fix:</strong> ब्रोकन लिंक्स, मेटा टैग्स और स्कीमा मार्कअप ठीक करें।",
+                "✅ <strong>Buyer-Intent Blog Clusters:</strong> कस्टमर्स के सवालों के जवाब देने वाले SEO आर्टिकल्स पब्लिश करें।",
+                "✅ <strong>High-DA Local Backlinks:</strong> अपनी इंडस्ट्री की भरोसेमंद वेबसाइट्स से क्वालिटी बैकलिंक्स बनाएं।"
+            ],
+            social: [
+                "✅ <strong>3-Second Hook Formula:</strong> हर रील की शुरुआत किसी चौंकाने वाले तथ्य या सीधे सवाल से करें।",
+                "✅ <strong>Authority + Viral Content Mix:</strong> हफ्ते में 4 एजुकेशनल रील्स और 2 शेयर करने योग्य कैरोसेल पोस्ट डालें।",
+                "✅ <strong>Bio & Highlight Funnel:</strong> बायो में क्लियर ऑफर और फ्री ऑडिट/कंसल्टेशन का कॉल-टू-एक्शन लगाएं।",
+                "✅ <strong>Comment-to-DM Automation:</strong> पोस्ट पर कमेंट करने वालों को ऑटोमैटिक DM में लिंक भेजें।"
+            ]
+        };
+
+        document.getElementById('audit-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const brand = document.getElementById('audit-brand').value;
+            const url = document.getElementById('audit-url').value;
+            const goal = document.getElementById('audit-goal').value;
+            const phone = document.getElementById('audit-phone').value;
+
+            document.getElementById('audit-result-title').textContent = `Custom Audit for ${brand}`;
+            const checklistContainer = document.getElementById('audit-checklist');
+            checklistContainer.innerHTML = knowledgeRecommendations[goal]
+                .map(item => `<div class="leading-relaxed">${item}</div>`)
+                .join('');
+
+            const waMessage = encodeURIComponent(`Hi Shivay Growth Studio! I just completed the Free Knowledge Audit.\nBrand: ${brand}\nHandle/URL: ${url}\nPhone: ${phone}\nPlease send my detailed audit report!`);
+            document.getElementById('audit-whatsapp-link').href = `https://wa.me/919876543210?text=${waMessage}`;
+
+            document.getElementById('audit-form-step').classList.add('hidden');
+            document.getElementById('audit-result-step').classList.remove('hidden');
+        });
+
+        // 8. Contact Form Submission Handler
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const msg = document.getElementById('contact-success-msg');
+            msg.classList.remove('hidden');
+            this.reset();
+            setTimeout(() => msg.classList.add('hidden'), 6000);
+        });
+    </script>
+</body>
+</html>
