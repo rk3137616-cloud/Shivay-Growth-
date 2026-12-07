@@ -33,13 +33,51 @@ export function Navbar({
   return (
     <header className="fixed inset-x-0 top-0 z-40 h-16 bg-[#09090B]/90 backdrop-blur-md border-b border-zinc-800/80">
       <div className="max-w-[1200px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-element Brand Wordmark */}
+        {/* Zone 1: Brand Logo Mark + Single-line Wordmark */}
         <button
           type="button"
           onClick={() => handleNav("home")}
-          className="font-heading text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 hover:text-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-md"
+          className="inline-flex items-center gap-2.5 font-heading text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 hover:text-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-md"
         >
-          Shivay Growth Studio
+          <svg
+            viewBox="0 0 32 32"
+            className="w-8 h-8 shrink-0"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="sgs-logo-grad" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stopColor="#6366F1" />
+                <stop offset="100%" stopColor="#F59E0B" />
+              </linearGradient>
+            </defs>
+            <rect
+              x="1"
+              y="1"
+              width="30"
+              height="30"
+              rx="8"
+              fill="#111216"
+              stroke="url(#sgs-logo-grad)"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M9 21.5L14 16.5L17.5 19L23 11.5"
+              fill="none"
+              stroke="url(#sgs-logo-grad)"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M18.5 11.5H23V16"
+              fill="none"
+              stroke="#F59E0B"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span>Shivay Growth Studio</span>
         </button>
 
         {/* Zone 2: 5 concise single-line navigation links */}

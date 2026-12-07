@@ -201,7 +201,7 @@ export const SERVICES_LIST: ServiceItem[] = [
 export const PRICING_TIERS: PricingTier[] = [
   {
     name: "Starter Plan",
-    price: "₹14,999",
+    price: "₹450",
     period: "/ month",
     tagline: "लोकल बिज़नेस और नए स्टार्टअप्स के लिए बेस्ट।",
     features: [
@@ -210,12 +210,12 @@ export const PRICING_TIERS: PricingTier[] = [
       "Google My Business Optimization",
       "Bi-Weekly Performance Report",
     ],
-    selectValue: "Starter Plan (₹14,999/mo)",
+    selectValue: "Starter Plan (₹450/mo)",
     ctaLabel: "Choose Starter",
   },
   {
     name: "Growth Accelerator",
-    price: "₹29,999",
+    price: "₹1,999",
     period: "/ month",
     tagline: "तेज़ी से लीड्स और सेल्स स्केल करने वाले ब्रांड्स के लिए।",
     popular: true,
@@ -226,12 +226,12 @@ export const PRICING_TIERS: PricingTier[] = [
       "Complete On-Page & Local SEO",
       "Weekly Strategy Call + Live Dashboard",
     ],
-    selectValue: "Growth Accelerator Plan (₹29,999/mo)",
+    selectValue: "Growth Accelerator Plan (₹1,999/mo)",
     ctaLabel: "Choose Growth Plan",
   },
   {
     name: "Brand Dominance",
-    price: "₹54,999",
+    price: "₹4,500",
     period: "/ month",
     tagline: "E-Commerce और एस्टैब्लिश्ड कंपनियों के लिए फुल-स्टैक टीम।",
     features: [
@@ -241,7 +241,7 @@ export const PRICING_TIERS: PricingTier[] = [
       "Full National SEO & PR Backlinks",
       "Dedicated Senior Growth Strategist",
     ],
-    selectValue: "Brand Dominance Plan (₹54,999/mo)",
+    selectValue: "Brand Dominance Plan (₹4,500/mo)",
     ctaLabel: "Choose Scale Plan",
   },
 ];
@@ -510,7 +510,7 @@ export const CONTACT_SERVICE_OPTIONS = [
   "Web Design & Landing Pages",
   "WhatsApp & CRM Automation",
   "YouTube & Video Production",
-  "Starter Plan (₹14,999/mo)",
-  "Growth Accelerator Plan (₹29,999/mo)",
-  "Brand Dominance Plan (₹54,999/mo)",
+  "Starter Plan (₹450/mo)",
+  "Growth Accelerator Plan (₹1,999/mo)",
+  "Brand Dominance Plan (₹4,500/mo)",
 ];

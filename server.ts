@@ -40,9 +40,9 @@ Agency Capabilities & Packages:
 6. YouTube & Brand Video Production: High-retention video editing, thumbnails, channel SEO.
 
 Pricing Plans:
-- Starter Plan: ₹14,999/month (12 posts + 4 reels, Meta lead ads, GMB optimization, bi-weekly report).
-- Growth Accelerator (Most Popular): ₹29,999/month (16 posts + 8 reels, Meta + Google Search ads, landing page included, local SEO, weekly call + live dashboard).
-- Brand Dominance: ₹54,999/month (25 posts + 15 reels + YouTube videos, multi-channel ads, WhatsApp & email automation, full national SEO, dedicated senior strategist).
+- Starter Plan: ₹450/month (12 posts + 4 reels, Meta lead ads, GMB optimization, bi-weekly report).
+- Growth Accelerator (Most Popular): ₹1,999/month (16 posts + 8 reels, Meta + Google Search ads, landing page included, local SEO, weekly call + live dashboard).
+- Brand Dominance: ₹4,500/month (25 posts + 15 reels + YouTube videos, multi-channel ads, WhatsApp & email automation, full national SEO, dedicated senior strategist).
 
 Verified Client Case Studies:
 - D2C Fashion Brand: Scaled monthly revenue from ₹1.8L to ₹9.4L in 90 days (4.8x ROAS, -54% cost per purchase).
