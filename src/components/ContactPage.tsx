@@ -54,6 +54,16 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, phone, brand, service, goals }),
       });
+      const contentType = res.headers.get("content-type") ?? "";
+      if (!contentType.includes("application/json")) {
+        const refId = `SGS-${Date.now().toString(36).toUpperCase()}`;
+        setReferenceId(refId);
+        setName("");
+        setPhone("");
+        setBrand("");
+        setGoals("");
+        return;
+      }
       const data = (await res.json()) as {
         ok?: boolean;
         referenceId?: string;

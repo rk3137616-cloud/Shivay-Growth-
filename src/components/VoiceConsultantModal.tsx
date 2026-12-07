@@ -490,7 +490,7 @@ export function VoiceConsultantModal({
       ws.onerror = () => {
         setConnectionState("error");
         setErrorMessage(
-          "WebSocket connection error. Please ensure the server is running and try again."
+          "Live Voice server unavailable. On static hosts (like GitHub Pages or Netlify), use WhatsApp Chat or the Free Growth Audit—or run the full Node server to enable real-time voice."
         );
         cleanupSession();
       };
