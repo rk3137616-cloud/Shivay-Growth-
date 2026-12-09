@@ -1,10 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Routes, Route, useNavigate, useLocation, Navigate } from "react-router-dom";
 import { Mic, MessageCircle } from "lucide-react";
-import {
-  AGENCY_CONTACT,
-  type AuditContext,
-  type PageId,
-} from "./data/studioData";
+import { AGENCY_CONTACT, type AuditContext, type PageId } from "./data/studioData";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { HomePage } from "./components/HomePage";
@@ -16,17 +13,35 @@ import { LegalPage, TermsPage } from "./components/LegalPages";
 import { AuditModal } from "./components/AuditModal";
 import { VoiceConsultantModal } from "./components/VoiceConsultantModal";
 
+const PATH_TO_PAGE_ID: Record<string, PageId> = {
+  "/": "home",
+  "/services": "services",
+  "/portfolio": "portfolio",
+  "/gallery": "gallery",
+  "/contact": "contact",
+  "/terms": "terms",
+  "/legal": "legal",
+};
+
 export default function App() {
-  const [activePage, setActivePage] = useState<PageId>("home");
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const [preselectedService, setPreselectedService] = useState<string>("");
   const [auditModalOpen, setAuditModalOpen] = useState(false);
   const [voiceModalOpen, setVoiceModalOpen] = useState(false);
-  const [voiceAuditContext, setVoiceAuditContext] =
-    useState<AuditContext | null>(null);
+  const [voiceAuditContext, setVoiceAuditContext] = useState<AuditContext | null>(null);
+
+  const activePage = PATH_TO_PAGE_ID[location.pathname] || "home";
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [location.pathname]);
 
   const navigateTo = (page: PageId) => {
-    setActivePage(page);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const path =
+      Object.keys(PATH_TO_PAGE_ID).find((key) => PATH_TO_PAGE_ID[key] === page) || "/";
+    navigate(path);
   };
 
   const handleBookService = (serviceName: string) => {
@@ -49,25 +64,34 @@ export default function App() {
       />
 
       <main className="flex-grow pt-16">
-        {activePage === "home" && (
-          <HomePage
-            onNavigate={navigateTo}
-            onOpenAudit={() => setAuditModalOpen(true)}
-            onOpenVoice={handleOpenVoicePlain}
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <HomePage
+                onNavigate={navigateTo}
+                onOpenAudit={() => setAuditModalOpen(true)}
+                onOpenVoice={handleOpenVoicePlain}
+              />
+            }
           />
-        )}
-        {activePage === "services" && (
-          <ServicesPage onBookService={handleBookService} />
-        )}
-        {activePage === "portfolio" && <PortfolioPage />}
-        {activePage === "gallery" && (
-          <GalleryPage onWantSimilar={() => navigateTo("contact")} />
-        )}
-        {activePage === "contact" && (
-          <ContactPage preselectedService={preselectedService} />
-        )}
-        {activePage === "terms" && <TermsPage />}
-        {activePage === "legal" && <LegalPage />}
+          <Route
+            path="/services"
+            element={<ServicesPage onBookService={handleBookService} />}
+          />
+          <Route path="/portfolio" element={<PortfolioPage />} />
+          <Route
+            path="/gallery"
+            element={<GalleryPage onWantSimilar={() => navigateTo("contact")} />}
+          />
+          <Route
+            path="/contact"
+            element={<ContactPage preselectedService={preselectedService} />}
+          />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/legal" element={<LegalPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
       <Footer
@@ -76,7 +100,7 @@ export default function App() {
         onOpenVoice={handleOpenVoicePlain}
       />
 
-      {/* Compact Sticky Quick Actions (stays well within 15% mobile sticky cap) */}
+      {/* Compact Sticky Quick Actions */}
       <div className="fixed bottom-4 right-4 z-40 flex items-center gap-2.5">
         <button
           type="button"
